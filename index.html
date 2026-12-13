@@ -109,6 +109,14 @@ dialog label{display:grid;gap:.3rem;font-weight:500;font-size:.95rem}
 </div>
 </dialog>
 
+<dialog id="tdlg" aria-labelledby="tt">
+<div class="done">
+<h2 id="tt">Documents received</h2>
+<p id="tmsg" style="margin:0"></p>
+<div class="row"><button class="btn" id="tclose">Back to jobs</button></div>
+</div>
+</dialog>
+
 <script>
 var CATS=['Customer Service','Payment Officer','Truck Driver','Clerk'];
 var JOBS=[
@@ -178,13 +186,23 @@ document.getElementById('aform').onsubmit=function(e){
   .then(function(r){
     if(!r.ok)throw new Error('fail');
     document.getElementById('dmsg').textContent='Thank you, '+n+'. Your application for the '+cur.t+' position at '+cur.co+' has been received. Woodcock Thomas will contact you to arrange your interview.';
+    try{localStorage.setItem('sj_last',JSON.stringify({n:n,j:cur.t,c:cur.co}))}catch(x){}
     document.getElementById('upl').href='https://tally.so/r/9NWepG?job='+encodeURIComponent(cur.t)+'&company='+encodeURIComponent(cur.co);
     f.reset();f.hidden=true;document.getElementById('done').hidden=false;
   })
   .catch(function(){err.textContent='Sorry, your application could not be sent. Please check your internet connection and try again.';err.hidden=false})
   .then(function(){btn.disabled=false;btn.textContent='Send application'});
 };
+function showThanks(){
+  var d=null;try{d=JSON.parse(localStorage.getItem('sj_last')||'null')}catch(e){}
+  document.getElementById('tmsg').textContent=d
+    ?'Thank you, '+d.n+'. Your CV for the '+d.j+' position at '+d.c+' has been received. Woodcock Thomas will contact you to arrange your interview.'
+    :'Thank you. Your CV has been received. Woodcock Thomas will contact you to arrange your interview.';
+  document.getElementById('tdlg').showModal();
+}
+document.getElementById('tclose').onclick=function(){document.getElementById('tdlg').close();history.replaceState(null,'',location.pathname)};
 tiles_();render();
+if(location.hash==='#thanks')showThanks();
 </script>
 </body>
 </html>
