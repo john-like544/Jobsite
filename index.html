@@ -96,15 +96,15 @@ dialog label{display:grid;gap:.3rem;font-weight:500;font-size:.95rem}
 <label>Phone<input name="phone" type="tel" required autocomplete="tel"></label>
 <label>Email<input name="email" type="email" required autocomplete="email"></label>
 <label>Tell us about your experience<textarea name="note" rows="4" required></textarea></label>
-<p id="cvhint" style="margin:0;color:var(--muted);font-size:.88rem">After you apply, you’ll upload your CV and photos of the front and back of your driver’s licence on the next screen.</p>
+<p id="cvhint" style="margin:0;color:var(--muted);font-size:.88rem">After you apply, you’ll upload your CV on the next screen.</p>
 <p id="err" role="alert" style="margin:0;font-weight:500" hidden></p>
 <div class="row"><button type="button" class="btn alt" id="cancel">Cancel</button><button class="btn" type="submit">Send application</button></div>
 </form>
 <div class="done" id="done" hidden>
 <h2>Application sent</h2>
 <p id="dmsg" style="margin:0"></p>
-<p style="margin:0"><b>One more step:</b> upload your CV (PDF or DOC) and photos of the front and back of your driver’s licence so your application can be reviewed.</p>
-<p style="margin:0"><a class="btn" href="https://tally.so/r/9NWepG" target="_blank" rel="noopener" style="display:inline-block;text-decoration:none">Upload your documents</a></p>
+<p style="margin:0"><b>One more step:</b> upload your CV (PDF or DOC) so your application can be reviewed.</p>
+<p style="margin:0"><a class="btn" id="upl" href="https://tally.so/r/9NWepG" target="_blank" rel="noopener" style="display:inline-block;text-decoration:none">Upload your documents</a></p>
 <div class="row"><button class="btn" id="close">Back to jobs</button></div>
 </div>
 </dialog>
@@ -177,7 +177,8 @@ document.getElementById('aform').onsubmit=function(e){
   fetch('https://formspree.io/f/xljgywwp',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)})
   .then(function(r){
     if(!r.ok)throw new Error('fail');
-    document.getElementById('dmsg').textContent='Thanks, '+n+'. '+cur.co+' will contact you about the '+cur.t+' role.';
+    document.getElementById('dmsg').textContent='Thank you, '+n+'. Your application for the '+cur.t+' position at '+cur.co+' has been received. Woodcock Thomas will contact you to arrange your interview.';
+    document.getElementById('upl').href='https://tally.so/r/9NWepG?job='+encodeURIComponent(cur.t)+'&company='+encodeURIComponent(cur.co);
     f.reset();f.hidden=true;document.getElementById('done').hidden=false;
   })
   .catch(function(){err.textContent='Sorry, your application could not be sent. Please check your internet connection and try again.';err.hidden=false})
